@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prosci Course Finder · Direction Recap · Swarming</title>
+<meta name="description" content="A side-by-side recap of every concept direction for the Prosci Course Finder — built for a review discussion." />
+<link rel="icon" type="image/svg+xml" href="assets/swarming-icon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    /* Swarming brand (shared with the picker) */
+    --bg: #181712;          /* warm near-black canvas */
+    --bg-2: #211f18;        /* raised panel / card body */
+    --bg-3: #2a2820;        /* hover / inset */
+    --yellow: #e5bc10;      /* signature accent */
+    --yellow-bright: #f4cb1f;
+    --cream: #f6f5ef;       /* primary text on dark */
+    --beige: #e2e0d7;       /* warm secondary */
+    --muted: #a3a194;       /* muted text on dark */
+    --charcoal: #2a2924;    /* text on yellow */
+    --line: rgba(246, 245, 239, 0.12);
+    --line-2: rgba(246, 245, 239, 0.22);
+    --good: #d2f7a9;        /* positive cue */
+    --ask: #ffd9b0;         /* open-question cue */
+    --sans: "Lexend", ui-sans-serif, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+    --r-card: 14px;
+    --r-pill: 999px;
+    --shadow-card: 0 14px 34px -20px rgba(0, 0, 0, 0.7);
+    --shadow-lift: 0 34px 70px -34px rgba(0, 0, 0, 0.82);
+    --shadow-ring: 0 0 0 3px rgba(229, 188, 16, 0.55);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.6;
+    color: var(--beige); background: var(--bg);
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; min-height: 100vh;
+  }
+  body::before {
+    content: ""; position: fixed; inset: -10% -8% auto -8%; height: 720px;
+    background:
+      radial-gradient(46% 70% at 86% 2%, rgba(229, 188, 16, 0.16), transparent 60%),
+      radial-gradient(60% 90% at 96% 18%, rgba(229, 188, 16, 0.06), transparent 64%);
+    z-index: 0; pointer-events: none;
+  }
+  a { color: var(--yellow); text-decoration: none; }
+  ::selection { background: rgba(229, 188, 16, 0.30); color: var(--cream); }
+  :focus-visible { outline: none; box-shadow: var(--shadow-ring); border-radius: 8px; }
+
+  .wrap { max-width: 1480px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 36px); position: relative; z-index: 2; }
+
+  /* Masthead */
+  .top { padding: 22px 0; position: relative; z-index: 2; }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: inline-flex; align-items: center; }
+  .brand-logo { height: 36px; width: auto; display: block; }
+  .top .tag { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted); }
+  .top .tag a { color: var(--muted); font-weight: 600; }
+  .top .tag a:hover { color: var(--yellow-bright); }
+
+  /* Hero */
+  .hero { position: relative; padding: clamp(28px, 6vh, 60px) 0 clamp(20px, 3vw, 32px); }
+  .hero .eyebrow { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--yellow); margin: 0 0 14px; }
+  .hero h1 {
+    font-family: var(--sans); font-weight: 800; color: var(--cream);
+    font-size: clamp(2.1rem, 4.4vw, 3.4rem); line-height: 1.04; letter-spacing: -0.03em;
+    margin: 0 0 18px; max-width: 20ch;
+  }
+  .hero h1 em { font-style: normal; color: var(--yellow); }
+  .hero p { font-size: 1.1rem; line-height: 1.62; color: var(--beige); margin: 0; max-width: 70ch; }
+
+  /* Controls */
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; padding: 18px 0 8px; }
+  .controls .seg { display: inline-flex; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 4px; gap: 2px; }
+  .controls .seg button {
+    appearance: none; border: 0; cursor: pointer; font-family: var(--sans); font-weight: 600;
+    font-size: 0.9rem; color: var(--beige); background: transparent; border-radius: var(--r-pill);
+    padding: 8px 16px; transition: background 0.18s var(--ease), color 0.18s var(--ease);
+  }
+  .controls .seg button[aria-pressed="true"] { background: var(--yellow); color: var(--charcoal); }
+  .controls .seg button:hover:not([aria-pressed="true"]) { color: var(--cream); }
+  .controls .hint { font-size: 0.92rem; color: var(--muted); }
+  .controls .spacer { flex: 1; }
+  .controls .ghost {
+    appearance: none; cursor: pointer; font-family: var(--sans); font-weight: 600; font-size: 0.9rem;
+    color: var(--beige); background: transparent; border: 1px solid var(--line-2); border-radius: var(--r-pill);
+    padding: 8px 16px; transition: border-color 0.18s var(--ease), color 0.18s var(--ease);
+  }
+  .controls .ghost:hover { color: var(--cream); border-color: var(--cream); }
+
+  /* Board */
+  .board { padding: 18px 0 clamp(48px, 8vw, 96px); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+    gap: 22px;
+    align-items: start;
+  }
+
+  .col {
+    display: flex; flex-direction: column; background: var(--bg-2);
+    border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden;
+    transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+  .col:hover { border-color: var(--line-2); box-shadow: var(--shadow-card); }
+
+  /* Column header */
+  .col-head { display: flex; align-items: flex-start; gap: 12px; padding: 18px 18px 14px; }
+  .badge {
+    flex: none; width: 34px; height: 34px; border-radius: var(--r-pill);
+    background: var(--yellow); color: var(--charcoal);
+    display: grid; place-items: center; font-weight: 800; font-size: 0.98rem; line-height: 1;
+    box-shadow: 0 6px 18px -6px rgba(229, 188, 16, 0.7);
+  }
+  .col-head .meta { min-width: 0; }
+  .col-head h2 { font-weight: 700; color: var(--cream); font-size: 1.26rem; line-height: 1.15; letter-spacing: -0.02em; margin: 1px 0 3px; }
+  .col-head .kicker { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--yellow); }
+  .col-head .stack { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+  /* Preview frame */
+  .preview {
+    position: relative; margin: 0 14px; border: 1px solid var(--line);
+    border-radius: 10px; overflow: hidden; background: var(--bg-3);
+    aspect-ratio: 16 / 11;
+  }
+  .preview img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .preview .frame-live { position: absolute; inset: 0; overflow: hidden; }
+  .preview iframe { border: 0; background: #fffefa; transform-origin: top left; }
+
+  .preview .play {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    gap: 9px; cursor: pointer; border: 0; appearance: none; font-family: var(--sans);
+    font-weight: 700; font-size: 0.92rem; color: var(--cream);
+    background: linear-gradient(180deg, rgba(24,23,18,0.10), rgba(24,23,18,0.55));
+    transition: background 0.18s var(--ease);
+  }
+  .preview .play:hover { background: linear-gradient(180deg, rgba(24,23,18,0.18), rgba(24,23,18,0.62)); }
+  .preview .play .dot {
+    display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-pill);
+    background: var(--yellow); color: var(--charcoal); box-shadow: 0 8px 22px -8px rgba(229,188,16,0.8);
+  }
+  .preview .play .dot svg { width: 18px; height: 18px; margin-left: 2px; }
+  .preview .badge-live {
+    position: absolute; top: 10px; left: 10px; z-index: 3; font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--charcoal); background: var(--good);
+    border-radius: var(--r-pill); padding: 4px 10px;
+  }
+  .preview .reset {
+    position: absolute; top: 8px; right: 8px; z-index: 3; appearance: none; cursor: pointer;
+    font-family: var(--sans); font-weight: 600; font-size: 0.74rem; color: var(--cream);
+    background: rgba(24,23,18,0.72); border: 1px solid var(--line-2); border-radius: var(--r-pill); padding: 5px 11px;
+  }
+  .preview .reset:hover { background: rgba(24,23,18,0.9); }
+
+  /* Talking points */
+  .points { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; gap: 14px; }
+  .point .label {
+    display: inline-flex; align-items: center; gap: 7px; font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px;
+  }
+  .point .label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+  .point.idea .label::before { background: var(--yellow); }
+  .point.move .label::before { background: var(--cream); }
+  .point.strength .label::before { background: var(--good); }
+  .point.question .label::before { background: var(--ask); }
+  .point p { margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--beige); }
+  .point ul { margin: 0; padding-left: 1.05em; }
+  .point li { font-size: 0.93rem; line-height: 1.5; color: var(--beige); margin: 0 0 5px; }
+  .point li::marker { color: var(--muted); }
+
+  .open {
+    margin: 4px 14px 16px; align-self: stretch; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    font-family: var(--sans); font-weight: 700; font-size: 0.9rem; line-height: 1; letter-spacing: 0.01em;
+    background: var(--yellow); color: var(--charcoal); border-radius: var(--r-pill); padding: 13px 20px;
+    transition: background 0.18s var(--ease), transform 0.18s var(--ease);
+  }
+  .open:hover { background: var(--yellow-bright); }
+  .open:active { transform: translateY(1px); }
+  .open svg { width: 15px; height: 15px; transition: transform 0.18s var(--ease); }
+  .open:hover svg { transform: translate(2px, -2px); }
+
+  /* Footer */
+  .foot { border-top: 1px solid var(--line); padding: 28px 0 56px; position: relative; z-index: 2; }
+  .foot .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .foot p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+  .foot .links { display: inline-flex; gap: 20px; }
+  .foot a { font-weight: 600; }
+  .foot a:hover { color: var(--yellow-bright); }
+
+  /* Responsive column counts */
+  @media (max-width: 1240px) { .grid { --cols: 2; } }
+  @media (max-width: 720px)  { .grid { --cols: 1; } .controls .seg { width: 100%; } .controls .seg button { flex: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://swarming.agency" rel="noopener">
+      <img class="brand-logo" src="assets/swarming-icon-2color.svg" alt="Swarming" width="40" height="36" />
+    </a>
+    <span class="tag">Prosci Course Finder &middot; Direction Recap &middot; <a href="index.html">Back to picker</a></span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Concept Review</p>
+    <h1>Every direction, <em>side by side</em>.</h1>
+    <p>A recap board for the working session: each concept direction in its own column, with what it is, its signature move, where it's strong, and the open questions to talk through. Read the talking points, load a live preview to demo, or open any direction full-screen.</p>
+  </div>
+</section>
+
+<section class="controls">
+  <div class="wrap" style="display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px;">
+    <div class="seg" role="group" aria-label="Column layout">
+      <button type="button" data-cols="4" aria-pressed="true">All four</button>
+      <button type="button" data-cols="2" aria-pressed="false">Two-up</button>
+      <button type="button" data-cols="1" aria-pressed="false">Stacked</button>
+    </div>
+    <span class="hint">Previews start as screenshots — load the live version in any column to click through it.</span>
+    <span class="spacer"></span>
+    <button type="button" class="ghost" id="loadAll">Load all live previews</button>
+  </div>
+</section>
+
+<section class="board">
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>A Swarming prototype &middot; AI recommendation and matching are demo data.</p>
+    <span class="links">
+      <a href="index.html">Version picker</a>
+      <a href="https://swarming.agency" rel="noopener">swarming.agency</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  /* Each direction in the lineup. Talking points are written for a live recap
+     discussion, derived from PRODUCT.md, DESIGN.md and the README. */
+  var DIRECTIONS = [
+    {
+      badge: "A",
+      file: "version-a.html",
+      thumb: "previews/version-a.png",
+      title: "Photo cards",
+      kicker: "Match pills · chip filters",
+      stack: "Single-file HTML/CSS/JS",
+      idea: "Photo-forward course cards led by a match-strength pill, with Register / Join Waitlist actions. Results are refined with chip-based facet filters.",
+      move: "Recognizable, retail-grade course cards: imagery first, a clear match pill, and a direct path to register.",
+      strengths: [
+        "Familiar and scannable for buyers used to course catalogs.",
+        "Action-forward — Register / Waitlist is one click from the card.",
+        "Warm course imagery lowers intimidation."
+      ],
+      questions: [
+        "Does photo-first drift toward the “catalog grid” anti-reference?",
+        "Where does the “why this fits” reasoning sit relative to the photo?"
+      ]
+    },
+    {
+      badge: "B",
+      file: "version-b.html",
+      thumb: "previews/version-b.png",
+      title: "Reasoning cards",
+      kicker: "Why this fits · filter panel",
+      stack: "Single-file HTML/CSS/JS",
+      idea: "Lavender-framed cards that lead with a “Why this fits” rationale and an “Add to path” action. Results are refined with a checkbox / radio filter panel.",
+      move: "Reasoning is literally the headline of every card — the rationale comes before the product.",
+      strengths: [
+        "Most on-brief for “Reasoning is the product.”",
+        "“Add to path” supports building a multi-course program, not just a pick.",
+        "Editorial, calm framing reads as advised, not listed."
+      ],
+      questions: [
+        "Does the filter panel pull against “Describe, don't navigate”?",
+        "Information density vs. the airy, restrained brand."
+      ]
+    },
+    {
+      badge: "C",
+      file: "version-c.html",
+      thumb: "previews/version-c.png",
+      title: "Conversational",
+      kicker: "Guided chat · running path",
+      stack: "Tailwind (CDN)",
+      idea: "A guided chat advisor asks a couple of questions, then synthesizes a best-fit “Why this fits” recommendation with supporting courses and a running path you build as you go.",
+      move: "A guided dialogue instead of a results page — the advisor asks, then answers.",
+      strengths: [
+        "Strongest “knowledgeable human guide” feeling.",
+        "Meets users in plain language; lowest intimidation.",
+        "Builds the path conversationally as understanding grows."
+      ],
+      questions: [
+        "Time-to-answer for a time-pressured buyer who already knows their problem.",
+        "Does a chatbot frame risk the “generic AI bareness” caution and undercut authority?"
+      ]
+    },
+    {
+      badge: "D",
+      file: "version-d/index.html",
+      thumb: "previews/version-d.png",
+      title: "Ask the advisor",
+      kicker: "Single ask box · ADKAR read",
+      stack: "React + Babel (CDN)",
+      idea: "A full-page ask experience: one prominent box to describe the challenge, then a written advisor read, a placement on the ADKAR model, and a recommended training path.",
+      move: "One prominent ask, answered with an editorial “read” plus a credible ADKAR placement.",
+      strengths: [
+        "Most confident, editorial single answer — optimized for a decisive choice.",
+        "ADKAR placement adds a recognizable, credible framework.",
+        "Clean focus on describe → recommendation, minimal navigation."
+      ],
+      questions: [
+        "One synthesized recommendation vs. a ranked set — does it surface enough alternatives?",
+        "Relies on a CDN (React/Babel/Lucide) — needs a connection to render."
+      ]
+    }
+  ];
+
+  var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+  var playIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+
+  var grid = document.getElementById("grid");
+
+  grid.innerHTML = DIRECTIONS.map(function (d) {
+    var strengths = d.strengths.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
+    var questions = d.questions.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("");
+    return '' +
+      '<article class="col">' +
+        '<div class="col-head">' +
+          '<span class="badge" aria-hidden="true">' + esc(d.badge) + '</span>' +
+          '<div class="meta">' +
+            '<p class="kicker">Direction ' + esc(d.badge) + '</p>' +
+            '<h2>' + esc(d.title) + '</h2>' +
+            '<p class="stack">' + esc(d.kicker) + ' · ' + esc(d.stack) + '</p>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="preview" data-file="' + esc(d.file) + '">' +
+          '<img src="' + esc(d.thumb) + '" alt="Screenshot of the ' + esc(d.title) + ' direction" loading="lazy" />' +
+          '<button type="button" class="play" aria-label="Load live preview of the ' + esc(d.title) + ' direction">' +
+            '<span class="dot">' + playIcon + '</span> Load live preview' +
+          '</button>' +
+        '</div>' +
+
+        '<div class="points">' +
+          '<div class="point idea"><span class="label">The idea</span><p>' + esc(d.idea) + '</p></div>' +
+          '<div class="point move"><span class="label">Signature move</span><p>' + esc(d.move) + '</p></div>' +
+          '<div class="point strength"><span class="label">Strengths</span><ul>' + strengths + '</ul></div>' +
+          '<div class="point question"><span class="label">Open questions</span><ul>' + questions + '</ul></div>' +
+        '</div>' +
+
+        '<a class="open" href="' + esc(d.file) + '" target="_blank" rel="noopener">Open direction ' + esc(d.badge) + ' ' + arrow + '</a>' +
+      '</article>';
+  }).join("");
+
+  /* Live preview: swap the screenshot for a scaled iframe of the real page.
+     The page renders at a fixed virtual width and is scaled to fit the column,
+     so each direction shows at true layout, just smaller. */
+  var VIRTUAL_WIDTH = 1320;
+
+  function fitFrame(frame, iframe) {
+    var w = frame.clientWidth;
+    var h = frame.clientHeight;
+    if (!w || !h) return;
+    var scale = w / VIRTUAL_WIDTH;
+    iframe.style.width = VIRTUAL_WIDTH + "px";
+    iframe.style.height = (h / scale) + "px";
+    iframe.style.transform = "scale(" + scale + ")";
+  }
+
+  function loadLive(preview) {
+    if (preview.dataset.live === "1") return;
+    preview.dataset.live = "1";
+    var file = preview.getAttribute("data-file");
+
+    var wrap = document.createElement("div");
+    wrap.className = "frame-live";
+    var iframe = document.createElement("iframe");
+    iframe.setAttribute("title", "Live preview");
+    iframe.setAttribute("loading", "lazy");
+    iframe.src = file;
+    wrap.appendChild(iframe);
+
+    var live = document.createElement("span");
+    live.className = "badge-live";
+    live.textContent = "Live";
+
+    var reset = document.createElement("button");
+    reset.type = "button";
+    reset.className = "reset";
+    reset.textContent = "Show screenshot";
+
+    // Hide the screenshot + play button, keep them for reset.
+    Array.prototype.forEach.call(preview.children, function (c) { c.dataset._wasShown = c.hidden ? "0" : "1"; c.hidden = true; });
+
+    preview.appendChild(wrap);
+    preview.appendChild(live);
+    preview.appendChild(reset);
+
+    fitFrame(preview, iframe);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function () { fitFrame(preview, iframe); });
+      ro.observe(preview);
+      preview._ro = ro;
+    } else {
+      window.addEventListener("resize", function () { fitFrame(preview, iframe); });
+    }
+
+    reset.addEventListener("click", function () {
+      if (preview._ro) { preview._ro.disconnect(); preview._ro = null; }
+      wrap.remove(); live.remove(); reset.remove();
+      Array.prototype.forEach.call(preview.children, function (c) {
+        if (c.dataset._wasShown === "1") c.hidden = false;
+      });
+      preview.dataset.live = "0";
+    });
+  }
+
+  grid.addEventListener("click", function (e) {
+    var play = e.target.closest(".play");
+    if (play) loadLive(play.closest(".preview"));
+  });
+
+  document.getElementById("loadAll").addEventListener("click", function () {
+    Array.prototype.forEach.call(document.querySelectorAll(".preview"), loadLive);
+  });
+
+  /* Layout toggle: All four / Two-up / Stacked. */
+  var seg = document.querySelector(".seg");
+  seg.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-cols]");
+    if (!btn) return;
+    Array.prototype.forEach.call(seg.querySelectorAll("button"), function (b) {
+      b.setAttribute("aria-pressed", String(b === btn));
+    });
+    grid.style.setProperty("--cols", btn.getAttribute("data-cols"));
+    // Re-fit any open live frames after the layout changes.
+    window.requestAnimationFrame(function () {
+      Array.prototype.forEach.call(document.querySelectorAll(".preview[data-live='1'] iframe"), function (iframe) {
+        fitFrame(iframe.closest(".preview"), iframe);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
